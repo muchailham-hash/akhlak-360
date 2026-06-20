@@ -1,0 +1,152 @@
+// This is your Prisma schema file,
+// learn more about it in the docs: https://pris.ly/d/prisma-schema
+
+generator client {
+  provider = "prisma-client-js"
+}
+
+datasource db {
+  provider = "postgresql"
+  url      = env("DATABASE_URL")
+}
+
+model User {
+  id              Int    @id @default(autoincrement())
+  nik             String @unique
+  name            String
+  email           String @unique
+  hashed_password String
+  role            String // 'admin', 'atasan', 'karyawan', 'manajemen'
+  department      String
+
+  // Hierarchy
+  supervisor_id Int?
+  supervisor    User?  @relation("SupervisorSubordinates", fields: [supervisor_id], references: [id])
+  subordinates  User[] @relation("SupervisorSubordinates")
+
+  // Relations
+  assessmentsGiven    Assessment[] @relation("Evaluator")
+  assessmentsReceived Assessment[] @relation("Evaluatee")
+
+  nominationsMade     PeerNomination[] @relation("Nominator")
+  nominationsReceived PeerNomination[] @relation("Nominee")
+  nominationsApproved PeerNomination[] @relation("Approver")
+
+  idps      IDP[]              @relation("IDPUser")
+  reports   AssessmentReport[] @relation("ReportUser")
+  auditLogs AuditLog[]
+}
+
+model Period {
+  id         Int       @id @default(autoincrement())
+  name       String
+  is_active  Boolean   @default(true)
+  start_date DateTime  @default(now())
+  end_date   DateTime?
+
+  // Relations
+  assessments Assessment[]
+  nominations PeerNomination[]
+  idps        IDP[]
+  reports     AssessmentReport[]
+}
+
+model CoreValue {
+  id          Int     @id @default(autoincrement())
+  name        String  @unique // 'Amanah', 'Kompeten', 'Harmonis', 'Loyal', 'Adaptif', 'Kolaboratif'
+  description String?
+
+  anchors BehavioralAnchor[]
+}
+
+model BehavioralAnchor {
+  id            Int    @id @default(autoincrement())
+  core_value_id Int
+  indicator     String // The specific question/behavior to rate
+
+  coreValue CoreValue            @relation(fields: [core_value_id], references: [id])
+  responses AssessmentResponse[]
+}
+
+model Assessment {
+  id           Int      @id @default(autoincrement())
+  evaluator_id Int
+  evaluatee_id Int
+  period_id    Int
+  type         String // 'self', 'peer', 'atasan'
+  notes        String?
+  status       String   @default("PENDING") // PENDING, IN_PROGRESS, COMPLETED
+  created_at   DateTime @default(now())
+  updated_at   DateTime @updatedAt
+
+  // Relations
+  evaluator User                 @relation("Evaluator", fields: [evaluator_id], references: [id])
+  evaluatee User                 @relation("Evaluatee", fields: [evaluatee_id], references: [id])
+  period    Period               @relation(fields: [period_id], references: [id])
+  responses AssessmentResponse[]
+}
+
+model AssessmentResponse {
+  id            Int @id @default(autoincrement())
+  assessment_id Int
+  anchor_id     Int
+  score         Int // 1 to 5
+
+  assessment Assessment       @relation(fields: [assessment_id], references: [id], onDelete: Cascade)
+  anchor     BehavioralAnchor @relation(fields: [anchor_id], references: [id])
+}
+
+model PeerNomination {
+  id           Int      @id @default(autoincrement())
+  nominator_id Int // Karyawan who suggests the peer
+  nominee_id   Int // The peer to do the evaluation
+  approver_id  Int // The superior who approves
+  period_id    Int
+  status       String   @default("PENDING") // PENDING, APPROVED, REJECTED
+  notes        String?
+  created_at   DateTime @default(now())
+
+  nominator User   @relation("Nominator", fields: [nominator_id], references: [id])
+  nominee   User   @relation("Nominee", fields: [nominee_id], references: [id])
+  approver  User   @relation("Approver", fields: [approver_id], references: [id])
+  period    Period @relation(fields: [period_id], references: [id])
+}
+
+model IDP {
+  id         Int      @id @default(autoincrement())
+  user_id    Int
+  period_id  Int
+  strengths  String?
+  weaknesses String?
+  goals      Json? // [{ action: "Training AWS", timeline: "Q3 2026" }]
+  status     String   @default("DRAFT") // DRAFT, SUBMITTED
+  created_at DateTime @default(now())
+  updated_at DateTime @updatedAt
+
+  user   User   @relation("IDPUser", fields: [user_id], references: [id])
+  period Period @relation(fields: [period_id], references: [id])
+}
+
+model AssessmentReport {
+  id               Int      @id @default(autoincrement())
+  user_id          Int
+  period_id        Int
+  final_score      Float
+  scores_breakdown Json // { "Amanah": 4.5, "Kompeten": 4.0 ... }
+  category_scores  Json // { "self": 4.1, "peer": 4.2, "superior": 4.5, "subordinate": 4.0 }
+  created_at       DateTime @default(now())
+
+  user   User   @relation("ReportUser", fields: [user_id], references: [id])
+  period Period @relation(fields: [period_id], references: [id])
+}
+
+model AuditLog {
+  id          Int      @id @default(autoincrement())
+  user_id     Int
+  action      String // 'SUBMIT_ASSESSMENT', 'APPROVE_NOMINATION'
+  entity_type String
+  entity_id   Int
+  created_at  DateTime @default(now())
+
+  user User @relation(fields: [user_id], references: [id])
+}
