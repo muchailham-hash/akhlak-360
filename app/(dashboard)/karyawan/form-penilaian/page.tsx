@@ -140,6 +140,24 @@ function FormPenilaianContent() {
     }
   };
 
+  if (!targetId) {
+    return (
+      <div className="app-layout">
+        <Sidebar role="karyawan" />
+        <div className="main-wrapper">
+          <Topbar title="Lembar Evaluasi" role={currentUser?.role || 'karyawan'} />
+          <main className="main-content">
+            <div style={{padding:'40px', textAlign:'center'}}>
+              <h2 style={{marginBottom: '16px'}}>Target Evaluasi Tidak Ditemukan</h2>
+              <p style={{marginBottom: '24px', color: 'var(--text-muted)'}}>Silakan kembali ke Beranda dan klik tombol "Isi Sekarang" pada tugas evaluasi yang tersedia.</p>
+              <a href="/karyawan/beranda" className="btn btn-primary" style={{textDecoration: 'none'}}>Kembali ke Beranda</a>
+            </div>
+          </main>
+        </div>
+      </div>
+    );
+  }
+
   if (!targetUser) return <div style={{padding:'40px', textAlign:'center'}}>Memuat Data Target...</div>;
 
   return (

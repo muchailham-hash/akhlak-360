@@ -118,29 +118,49 @@ export default function Login() {
             </button>
           </form>
 
-          {/* Role Selection Prototype Style */}
+          {/* Quick Login Demo Buttons */}
           <div style={{ marginTop: '16px', border: '1px solid var(--border)', borderRadius: 'var(--radius-md)', padding: '16px', background: '#FAFAFA' }}>
             <div style={{ fontSize: '13px', fontWeight: 700, color: 'var(--primary)', marginBottom: '12px', textAlign: 'center', textTransform: 'uppercase', letterSpacing: '0.5px' }}>
-              Quick Login (Prototype)
+              Quick Login (Demo)
             </div>
-            <select 
-              className="form-select" 
-              style={{ width: '100%', marginBottom: '8px' }}
-              onChange={(e) => {
-                const val = e.target.value;
-                if (val === 'admin') handleRoleSelect('admin@energi.co.id', 'admin123');
-                else if (val === 'atasan') handleRoleSelect('budi.m@energi.co.id', 'atasan123');
-                else if (val === 'karyawan') handleRoleSelect('fadhil.a@energi.co.id', 'karyawan123');
-                else if (val === 'manajemen') handleRoleSelect('dir.hc@energi.co.id', 'manajemen123');
-              }}
-              defaultValue=""
-            >
-              <option value="" disabled>Pilih Role Akun...</option>
-              <option value="admin">Admin HR (admin@energi.co.id)</option>
-              <option value="atasan">Atasan (budi.m@energi.co.id)</option>
-              <option value="karyawan">Karyawan (fadhil.a@energi.co.id)</option>
-              <option value="manajemen">Manajemen (dir.hc@energi.co.id)</option>
-            </select>
+            <div style={{ display: 'grid', gridTemplateColumns: '1fr 1fr', gap: '8px' }}>
+              <button
+                type="button"
+                onClick={() => { handleRoleSelect('manajemen@energi.co.id', 'manajemen123'); }}
+                style={{ padding: '10px 8px', borderRadius: 'var(--radius-md)', border: '1px solid #e0e0e0', background: 'linear-gradient(135deg, #667eea 0%, #764ba2 100%)', color: '#fff', fontWeight: 600, fontSize: '13px', cursor: 'pointer', transition: 'transform 0.15s, box-shadow 0.15s' }}
+                onMouseEnter={e => { e.currentTarget.style.transform = 'translateY(-1px)'; e.currentTarget.style.boxShadow = '0 4px 12px rgba(102,126,234,0.4)'; }}
+                onMouseLeave={e => { e.currentTarget.style.transform = 'translateY(0)'; e.currentTarget.style.boxShadow = 'none'; }}
+              >
+                🏢 Manajemen
+              </button>
+              <button
+                type="button"
+                onClick={() => { handleRoleSelect('admin@energi.co.id', 'admin123'); }}
+                style={{ padding: '10px 8px', borderRadius: 'var(--radius-md)', border: '1px solid #e0e0e0', background: 'linear-gradient(135deg, #f093fb 0%, #f5576c 100%)', color: '#fff', fontWeight: 600, fontSize: '13px', cursor: 'pointer', transition: 'transform 0.15s, box-shadow 0.15s' }}
+                onMouseEnter={e => { e.currentTarget.style.transform = 'translateY(-1px)'; e.currentTarget.style.boxShadow = '0 4px 12px rgba(245,87,108,0.4)'; }}
+                onMouseLeave={e => { e.currentTarget.style.transform = 'translateY(0)'; e.currentTarget.style.boxShadow = 'none'; }}
+              >
+                ⚙️ Admin HR
+              </button>
+              <button
+                type="button"
+                onClick={() => { handleRoleSelect('atasan@energi.co.id', 'atasan123'); }}
+                style={{ padding: '10px 8px', borderRadius: 'var(--radius-md)', border: '1px solid #e0e0e0', background: 'linear-gradient(135deg, #4facfe 0%, #00f2fe 100%)', color: '#fff', fontWeight: 600, fontSize: '13px', cursor: 'pointer', transition: 'transform 0.15s, box-shadow 0.15s' }}
+                onMouseEnter={e => { e.currentTarget.style.transform = 'translateY(-1px)'; e.currentTarget.style.boxShadow = '0 4px 12px rgba(79,172,254,0.4)'; }}
+                onMouseLeave={e => { e.currentTarget.style.transform = 'translateY(0)'; e.currentTarget.style.boxShadow = 'none'; }}
+              >
+                👔 Atasan
+              </button>
+              <button
+                type="button"
+                onClick={() => { handleRoleSelect('karyawan@energi.co.id', 'karyawan123'); }}
+                style={{ padding: '10px 8px', borderRadius: 'var(--radius-md)', border: '1px solid #e0e0e0', background: 'linear-gradient(135deg, #43e97b 0%, #38f9d7 100%)', color: '#fff', fontWeight: 600, fontSize: '13px', cursor: 'pointer', transition: 'transform 0.15s, box-shadow 0.15s' }}
+                onMouseEnter={e => { e.currentTarget.style.transform = 'translateY(-1px)'; e.currentTarget.style.boxShadow = '0 4px 12px rgba(67,233,123,0.4)'; }}
+                onMouseLeave={e => { e.currentTarget.style.transform = 'translateY(0)'; e.currentTarget.style.boxShadow = 'none'; }}
+              >
+                👤 Karyawan
+              </button>
+            </div>
           </div>
 
           <div className="login-footer">© 2026 PT Energi Nusantara. All rights reserved.</div>

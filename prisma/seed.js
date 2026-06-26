@@ -39,19 +39,19 @@ async function main() {
         }
     }
     // Create Manajemen
-    const dirHc = await prisma.user.create({ data: { nik: 'M001', name: 'Direktur HC', email: 'dir.hc@energi.co.id', role: 'manajemen', department: 'Direksi', hashed_password: 'manajemen123' } });
+    const dirHc = await prisma.user.create({ data: { nik: 'M001', name: 'Manajemen', email: 'manajemen@energi.co.id', role: 'manajemen', department: 'Direksi', hashed_password: 'manajemen123' } });
     const dirOps = await prisma.user.create({ data: { nik: 'M002', name: 'Direktur Operasional', email: 'dir.ops@energi.co.id', role: 'manajemen', department: 'Direksi', hashed_password: 'manajemen123' } });
     const vpOps = await prisma.user.create({ data: { nik: 'M003', name: 'VP Operations', email: 'vp.ops@energi.co.id', role: 'manajemen', department: 'Manajemen', hashed_password: 'manajemen123', supervisor_id: dirOps.id } });
     const vpEng = await prisma.user.create({ data: { nik: 'M004', name: 'VP Engineering', email: 'vp.eng@energi.co.id', role: 'manajemen', department: 'Manajemen', hashed_password: 'manajemen123', supervisor_id: dirOps.id } });
     // Create Atasan
-    const budi = await prisma.user.create({ data: { nik: 'B001', name: 'Budi Manajer', email: 'budi.m@energi.co.id', role: 'atasan', department: 'Engineering', hashed_password: 'atasan123', supervisor_id: vpEng.id } });
+    const budi = await prisma.user.create({ data: { nik: 'B001', name: 'Atasan', email: 'atasan@energi.co.id', role: 'atasan', department: 'Engineering', hashed_password: 'atasan123', supervisor_id: vpEng.id } });
     const sari = await prisma.user.create({ data: { nik: 'B002', name: 'Sari Supervisor', email: 'sari.s@energi.co.id', role: 'atasan', department: 'Finance', hashed_password: 'atasan123', supervisor_id: dirHc.id } });
     const doni = await prisma.user.create({ data: { nik: 'B003', name: 'Doni Manajer', email: 'doni.m@energi.co.id', role: 'atasan', department: 'Operations', hashed_password: 'atasan123', supervisor_id: vpOps.id } });
     // Create Admins
-    await prisma.user.create({ data: { nik: 'A001', name: 'Admin HR Satu', email: 'admin@energi.co.id', role: 'admin', department: 'HR', hashed_password: 'admin123', supervisor_id: dirHc.id } });
+    await prisma.user.create({ data: { nik: 'A001', name: 'Admin HR', email: 'admin@energi.co.id', role: 'admin', department: 'HR', hashed_password: 'admin123', supervisor_id: dirHc.id } });
     // Create Karyawan
     const karyawanData = [
-        { nik: 'K001', name: 'Fadhil Ahmad', email: 'fadhil.a@energi.co.id', dept: 'Engineering', sup: budi.id },
+        { nik: 'K001', name: 'Karyawan', email: 'karyawan@energi.co.id', dept: 'Engineering', sup: budi.id },
         { nik: 'K002', name: 'Bima Satria', email: 'bima.s@energi.co.id', dept: 'Engineering', sup: budi.id },
         { nik: 'K003', name: 'Dimas Anggara', email: 'dimas.a@energi.co.id', dept: 'Engineering', sup: budi.id },
         { nik: 'K004', name: 'Lia Kusuma', email: 'lia.k@energi.co.id', dept: 'Engineering', sup: budi.id },

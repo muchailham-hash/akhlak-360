@@ -4,7 +4,7 @@ import Link from 'next/link';
 import { usePathname } from 'next/navigation';
 import { LayoutDashboard, Users, FileText, ClipboardList, LogOut, CheckCircle, BarChart2, Monitor } from 'lucide-react';
 
-export default function Sidebar({ role }) {
+export default function Sidebar({ role }: { role: string }) {
   const pathname = usePathname();
 
   const adminMenu = [
@@ -42,10 +42,10 @@ export default function Sidebar({ role }) {
                role === 'manajemen' ? manajemenMenu :
                employeeMenu;
 
-  let user = { name: 'Fadhil Adrian', role: 'Pegawai IT', initial: 'FA' };
-  if (role === 'admin') user = { name: 'Admin HR', role: 'Administrator', initial: 'AH' };
-  else if (role === 'atasan') user = { name: 'Budi Manager', role: 'Atasan / Manager', initial: 'BM' };
-  else if (role === 'manajemen') user = { name: 'Direktur Human Capital', role: 'Executive', initial: 'DR' };
+  let user = { name: 'Karyawan', role: 'Karyawan', initial: 'KR' };
+  if (role === 'admin') user = { name: 'Admin HR', role: 'Admin HR', initial: 'AH' };
+  else if (role === 'atasan') user = { name: 'Atasan', role: 'Atasan', initial: 'AT' };
+  else if (role === 'manajemen') user = { name: 'Manajemen', role: 'Manajemen', initial: 'MJ' };
 
   return (
     <aside className="sidebar">
